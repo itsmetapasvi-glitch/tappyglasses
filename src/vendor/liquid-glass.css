@@ -1,0 +1,82 @@
+/* The studio and lab use the same materials. Larger surfaces carry more weight. */
+:root {
+  --aurel-glass-light: 210, 226, 249;
+  --aurel-glass-white: 249, 252, 255;
+  --aurel-glass-ink: 8, 12, 18;
+  --aurel-glass-focus: #d3e6f9;
+}
+
+.aurel-glass {
+  --aurel-glass-saturation: 1.22;
+  --aurel-glass-weight: .19;
+  --aurel-glass-ambient: .12;
+  --aurel-glass-stroke: .22;
+  --aurel-glass-rim-size: 1px;
+  --aurel-glass-fill: linear-gradient(142deg,
+    rgba(var(--aurel-glass-light), calc(.052 + var(--aurel-glass-ambient) * .065)),
+    transparent 49%,
+    rgba(91, 127, 168, calc(.05 + var(--aurel-glass-ambient) * .06)));
+  --aurel-glass-shadows: inset 0 1px 0 rgba(var(--aurel-glass-white), .105),
+    inset 0 -2px 8px rgba(var(--aurel-glass-light), .065),
+    0 8px 26px rgba(0, 0, 0, .25);
+  position: relative;
+  border: 1px solid rgba(var(--aurel-glass-white), var(--aurel-glass-stroke));
+  background: var(--aurel-glass-fill), rgba(var(--aurel-glass-ink), .84);
+  box-shadow: var(--aurel-glass-shadows);
+  color: rgb(var(--aurel-glass-white));
+  border-radius: 999px;
+}
+.aurel-glass--panel {
+  border-radius: 28px;
+  --aurel-glass-saturation: 1.17;
+  --aurel-glass-weight: .29;
+  --aurel-glass-rim-size: 1.25px;
+  --aurel-glass-shadows: inset 0 1px 1px rgba(var(--aurel-glass-white), .13),
+    inset 0 0 16px rgba(var(--aurel-glass-light), .11),
+    0 28px 78px rgba(0, 0, 0, .36);
+}
+.aurel-glass::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: var(--aurel-glass-rim-size);
+  background: radial-gradient(ellipse at var(--aurel-glass-x, 19%) var(--aurel-glass-y, 2%),
+      rgba(252, 253, 255, calc(.33 + var(--aurel-glass-ambient) * .3 + var(--aurel-glass-press, 0) * .34)),
+      rgba(224, 238, 255, .12) 29%, transparent 59%),
+    linear-gradient(141deg, rgba(247, 252, 255, .42), transparent 38%,
+      transparent 61%, rgba(138, 187, 240, .23) 84%, rgba(249, 237, 223, .47));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .aurel-glass {
+    background: var(--aurel-glass-fill), rgba(var(--aurel-glass-ink), calc(var(--aurel-glass-weight) + var(--aurel-glass-ambient) * .5));
+    -webkit-backdrop-filter: blur(1px) saturate(var(--aurel-glass-saturation));
+    backdrop-filter: blur(1px) saturate(var(--aurel-glass-saturation));
+  }
+  .aurel-glass[data-liquid-lens] {
+    backdrop-filter: var(--aurel-glass-lens) blur(1px) saturate(var(--aurel-glass-saturation));
+  }
+}
+.aurel-glass:active { --aurel-glass-press: 1; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .aurel-glass, .aurel-glass[data-liquid-lens] {
+    background: #131923;
+    border-color: #91a0b4;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .aurel-glass, .aurel-glass[data-liquid-lens] {
+    background: Canvas;
+    color: CanvasText;
+    border-color: ButtonText;
+    backdrop-filter: none;
+  }
+  .aurel-glass::after { display: none; }
+}
